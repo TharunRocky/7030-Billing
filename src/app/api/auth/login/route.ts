@@ -6,6 +6,12 @@ import { createSessionToken, SESSION_COOKIE, sessionCookieOptions } from "@/lib/
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 export async function POST(req: NextRequest) {
+  console.log("[AUTH CONFIG CHECK]", {
+  APP_USER: !!process.env.APP_USER,
+  APP_PASSWORD: !!process.env.APP_PASSWORD,
+  SESSION_SECRET: !!process.env.SESSION_SECRET,
+  NODE_ENV: process.env.NODE_ENV,
+});
   try {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const now = Date.now();
