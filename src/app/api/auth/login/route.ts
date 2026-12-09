@@ -6,10 +6,15 @@ import { createSessionToken, SESSION_COOKIE, sessionCookieOptions } from "@/lib/
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 export async function POST(req: NextRequest) {
-  console.log("[AUTH CONFIG CHECK]", {
+  console.log("[AUTH CONFIG DIAGNOSTICS]", {
   APP_USER: !!process.env.APP_USER,
   APP_PASSWORD: !!process.env.APP_PASSWORD,
+  APP_PASSWORD_LENGTH: process.env.APP_PASSWORD?.length ?? 0,
+  STAFF_USER: !!process.env.STAFF_USER,
+  STAFF_PASSWORD: !!process.env.STAFF_PASSWORD,
+  STAFF_PASSWORD_LENGTH: process.env.STAFF_PASSWORD?.length ?? 0,
   SESSION_SECRET: !!process.env.SESSION_SECRET,
+  SESSION_SECRET_LENGTH: process.env.SESSION_SECRET?.length ?? 0,
   NODE_ENV: process.env.NODE_ENV,
 });
   try {
