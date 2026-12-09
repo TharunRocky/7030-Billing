@@ -1,0 +1,13 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{color-scheme:light;--espresso:#351505;--coffee:#4a210e;--cream:#f8e8c5;--caramel:#b9783e;--paper:#faf8f3;--ink:#30231d;--muted:#887d73;--line:#eee6dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{transition:all .18s ease}a{transition:color .18s ease}
+@layer components{
+.card{ @apply rounded-2xl border bg-white p-5; border-color:var(--line); box-shadow:0 5px 20px rgba(53,21,5,.035)}
+.btn{ @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40; background:var(--espresso);box-shadow:0 5px 12px rgba(53,21,5,.12)}.btn:hover{background:#54240c;transform:translateY(-1px)}
+.btn-secondary{ @apply inline-flex items-center justify-center gap-2 rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold; border-color:var(--line);color:var(--coffee)}.btn-secondary:hover{background:#fbf4e9;border-color:#dfc6a6}
+.field{ @apply w-full rounded-xl border bg-white px-3.5 py-3 text-sm outline-none; border-color:#e9dfd3;color:var(--ink)}.field:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(185,120,62,.12)}
+.label{ @apply mb-1.5 block text-xs font-bold uppercase tracking-wider; color:var(--muted)}
+.eyebrow{ @apply text-xs font-bold uppercase tracking-[.16em];color:var(--caramel)}
+}
+.page-title{font-family:Georgia,serif;color:var(--espresso);letter-spacing:-.02em}.nav-link{display:flex;align-items:center;gap:12px;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;color:#78685d}.nav-link:hover{background:#fbf2e5;color:var(--espresso)}.nav-link.active{background:#f4e5cc;color:var(--espresso)}.stat-number{font-size:clamp(1.7rem,3vw,2.25rem);font-weight:800;letter-spacing:-.05em;color:var(--espresso)}
+@media print{ @page{margin:0} body{background:#fff!important} .no-print{display:none!important} body *{visibility:hidden!important} #thermal-receipt,#thermal-receipt *{visibility:visible!important} #thermal-receipt{display:block!important;position:absolute!important;left:0!important;top:0!important;margin:0!important;box-shadow:none!important;border:0!important} }
