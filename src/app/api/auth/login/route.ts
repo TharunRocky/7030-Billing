@@ -49,7 +49,12 @@ export async function POST(req: NextRequest) {
     const response = NextResponse.json({ ok: true, username, role });
     response.cookies.set(SESSION_COOKIE, createSessionToken(username, role), sessionCookieOptions);
     return response;
-  } catch {
-    return NextResponse.json({ error: "Unable to sign in." }, { status: 400 });
-  }
+  } catch (error) {
+  console.error("[AUTH LOGIN ERROR]", error);
+
+  return NextResponse.json(
+    { error: "Unable to sign in." },
+    { status: 500 }
+  );
+}
 }
