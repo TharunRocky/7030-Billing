@@ -28,10 +28,16 @@ export async function POST(req: NextRequest) {
     const adminUser = process.env.APP_USER;
     const adminPassword = process.env.APP_PASSWORD;
     const staffUser = process.env.STAFF_USER;
+    if (!adminUser || !adminPassword || !process.env.SESSION_SECRET) {
+  console.error("[AUTH] Missing required authentication configuration");
+
+  return NextResponse.json(
+    { error: "Authentication configuration is incomplete." },
+    { status: 503 }
+  );
+}
     const staffPassword = process.env.STAFF_PASSWORD;
-    if (!adminUser || !adminPassword || adminPassword.length < 12 || ((staffUser || staffPassword) && (!staffUser || !staffPassword || staffPassword.length < 12)) || !process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
-      return NextResponse.json({ error: "Authentication is not configured. Set APP_USER, APP_PASSWORD and SESSION_SECRET." }, { status: 503 });
-    }
+    
     const role = typeof username === "string" && username === adminUser && password === adminPassword
       ? "admin"
       : staffUser && staffPassword && username === staffUser && password === staffPassword ? "user" : null;
